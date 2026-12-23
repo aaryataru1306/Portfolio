@@ -1,0 +1,1255 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarya Atul Taru — Embedded Systems & Firmware</title>
+<meta name="description" content="Portfolio of Aarya Atul Taru — Head of Sensor Stack at Spaceborn. E&TC student at PICT specializing in STM32 and ESP32 firmware, custom RTOS/kernel development, sensor drivers and flight software.">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Cpath d='M12 44 L26 14 L32 28 L38 14 L52 44' fill='none' stroke='%237ef0c6' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- ONE font family for the entire site. To change it, edit this link AND --font in :root -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.replace('no-js','js');
+/* failsafe: if the main script fails, never leave content hidden */
+setTimeout(function(){if(!window.__ready)document.documentElement.classList.remove('js')},4500);
+/* any image that fails to load marks its <figure> as "missing" (shows a dashed placeholder) */
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode)t.parentNode.classList.add('missing')},true);
+</script>
+
+<style>
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:#0a0c0f; --bg2:#0e1216; --panel:#11161b; --line:#1d242c; --line2:#2b343e;
+  --text:#ebe8e1; --muted:#8c94a1; --dim:#5d6671;
+  --accent:#7ef0c6; --accent2:#ffb869; --accent3:#9ab4ff; --hot:#ff6b81;
+  --grad:linear-gradient(100deg,var(--accent) 0%,var(--accent3) 45%,var(--accent) 100%);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --r:14px;
+}
+[data-theme="light"]{
+  --bg:#f3f0e8; --bg2:#ece8de; --panel:#faf8f3; --line:#dcd7ca; --line2:#c6c0af;
+  --text:#14171b; --muted:#555d68; --dim:#8a919b;
+  --accent:#0b8a68; --accent2:#b9610a; --accent3:#3552c4; --hot:#d3234a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+button,input,textarea,pre{font-family:inherit}
+button{color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+figure{margin:0}
+.mono{font-size:12px;font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* accent words: animated gradient shimmer */
+em{font-style:normal;font-weight:inherit;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:200% 0}}
+
+/* ambient background */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.28;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%)}
+.orbs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{position:absolute;width:70vmax;height:70vmax;border-radius:50%}
+.o1{left:-25vmax;top:-38vmax;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent 62%);animation:drift1 26s ease-in-out infinite alternate}
+.o2{right:-32vmax;top:8vmax;background:radial-gradient(circle,color-mix(in srgb,var(--accent3) 11%,transparent),transparent 62%);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-12vmax,16vmax) scale(.9)}}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent3));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.logo span{color:var(--accent);display:inline-block;transition:transform .5s var(--ease)}
+.logo:hover span{transform:translateY(-3px) scale(1.4)}
+.links{display:flex;gap:22px}
+.links a{font-size:11.5px;font-weight:400;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);transition:color .25s;position:relative;padding:4px 0;white-space:nowrap}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a:hover,.links a.active{color:var(--text)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;gap:12px;align-items:center}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:14px;
+  transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .25s ease-out,border-color .25s,color .25s,rotate .6s var(--ease)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:1080px){.links{display:none}}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--line2);cursor:pointer;background:transparent;
+  transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .25s ease-out,border-color .3s,color .3s,box-shadow .3s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn.primary:hover{color:var(--bg);box-shadow:0 10px 34px color-mix(in srgb,var(--accent) 40%,transparent)}
+.btn.primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);translate:-130% 0;transition:translate .8s var(--ease)}
+.btn.primary:hover::after{translate:130% 0}
+
+/* sections */
+section{padding:120px 0;border-top:1px solid var(--line);position:relative}
+section::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75;transform:scaleX(0);transition:transform 1.8s var(--ease)}
+section.seen::before{transform:scaleX(1)}
+#hero::before{display:none}
+.sec-head{margin-bottom:56px;max-width:760px}
+.eyebrow{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::after{content:"";height:1px;width:48px;background:var(--line2)}
+.js .eyebrow::after{width:0;transition:width 1.1s var(--ease) .35s}
+.js .in .eyebrow::after,.js .eyebrow.in::after{width:48px}
+h1,h2,h3,h4,h5{font-weight:500;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5vw,64px);line-height:1.06;letter-spacing:-.04em}
+.lead{color:var(--muted);margin-top:18px;font-size:17px;max-width:620px}
+
+/* reveal system */
+.js .reveal{opacity:0;translate:0 28px;transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s)}
+.js .reveal.in{opacity:1;translate:0 0}
+.d1{--d:.08s}.d2{--d:.16s}.d3{--d:.24s}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+@keyframes pop{from{opacity:0;scale:.7;translate:0 8px}}
+@keyframes pip{from{transform:scaleX(0);background:var(--line2)}}
+.in[data-stagger]>*,.in [data-stagger]>*{animation:rise .85s var(--ease) backwards;animation-delay:calc(var(--i,0)*.08s + .12s)}
+
+/* word-by-word headline reveal */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .14em;margin:-.12em -.06em -.14em}
+.split .wi{display:inline-block;transform:translateY(115%);transition:transform 1.05s var(--ease) calc(var(--i,0)*.08s + var(--d0,.05s))}
+.in .wi{transform:none}
+.split em{background:none;animation:none}
+.split em .wi{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+.js .split.reveal{opacity:1;translate:0 0}
+.caret{display:inline-block;width:.07em;height:.78em;background:var(--accent);margin-left:.08em;vertical-align:-.04em;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* panels with rotating edge light */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px -40px #000}
+[data-theme="light"] .panel{box-shadow:0 30px 80px -50px rgba(0,0,0,.35)}
+.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 72%,var(--accent) 88%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:spin 7s linear infinite;opacity:.85}
+@keyframes spin{to{--ang:360deg}}
+.panel-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--bg2);color:var(--dim)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.panel-bar .sp{flex:1}
+.panel-bar .mono b{color:var(--accent);font-weight:500}
+
+/* HERO */
+#hero{padding:150px 0 90px;border-top:0}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);margin-bottom:34px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(48px,10.5vw,148px);line-height:.94;letter-spacing:-.055em;font-weight:600}
+h1 .wi{--d0:.2s}
+.hero-sub{margin-top:34px;font-size:clamp(17px,2vw,22px);max-width:700px;color:var(--muted)}
+.hero-sub b{color:var(--text);font-weight:400}
+.typer{margin-top:18px;font-size:15px;font-weight:400;color:var(--muted);display:flex;align-items:center;min-height:26px}
+.typer .pr{color:var(--accent);margin-right:10px}
+.typer #typed{color:var(--text)}
+.typer .caret{height:1.1em;width:2px;margin-left:3px;vertical-align:baseline}
+.hero-tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim)}
+.hero-tags span::before{content:"▸ ";color:var(--accent)}
+.cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.la-wrap{margin-top:64px}
+#la{display:block;width:100%;height:270px}
+
+/* MARQUEE */
+.marquee{padding:30px 0;border-top:1px solid var(--line);display:grid;gap:4px;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mrow{overflow:hidden}
+.mtrack{display:flex;width:max-content;will-change:transform}
+.mtrack span{display:flex;align-items:center;gap:40px;padding-right:40px;font-size:clamp(30px,4.6vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1.25;white-space:nowrap}
+.mtrack span::after{content:"";width:9px;height:9px;background:var(--accent);rotate:45deg;flex:none}
+.mrow.outline .mtrack span{color:transparent;-webkit-text-stroke:1px var(--dim)}
+
+/* FIGURES (shared by portrait, mosaics, cards) */
+figure{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ease)}
+figure:hover img{transform:scale(1.05)}
+figure:not(.missing){cursor:zoom-in}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 11px;font-size:11.5px;font-weight:400;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgba(5,7,9,.8));opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease);pointer-events:none}
+figure:hover figcaption{opacity:1;transform:none}
+@media(hover:none){figcaption{opacity:1;transform:none}}
+figure.missing{display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--bg2) 0 12px,var(--panel) 12px 24px);border-style:dashed;border-color:var(--line2)}
+figure.missing img{display:none}
+figure.missing::before{content:"+ add  " attr(data-src);font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--dim);padding:10px;text-align:center}
+figure.missing figcaption{opacity:1;transform:none;color:var(--dim);background:none;padding:0 12px 10px;text-align:center}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:70px;align-items:start}
+.about-text .lede{font-size:clamp(22px,2.5vw,32px);line-height:1.3;font-weight:400;color:var(--text);letter-spacing:-.025em}
+.sw{color:var(--dim);transition:color .4s}
+.sw.lit{color:var(--text)}
+.about-text p+p{margin-top:24px;font-size:16px;line-height:1.75;color:var(--muted)}
+.portrait{aspect-ratio:1/1;margin-bottom:26px;border-radius:var(--r)}
+.portrait img{object-position:center 22%}
+.facts{border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400}
+.facts li span:first-child{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;padding-top:2px}
+.facts li span:last-child{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:70px}
+.stat{background:var(--bg);padding:30px 26px;transition:background .4s}
+.stat:hover{background:var(--bg2)}
+.stat .n{font-size:54px;font-weight:500;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:12px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.stats{grid-template-columns:repeat(2,1fr)}.portrait{max-width:380px}}
+
+/* SKILLS */
+.regmap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.reg{display:grid;grid-template-columns:90px 220px 1fr;gap:20px;align-items:baseline;padding:22px 28px;border-bottom:1px solid var(--line);transition:background .3s}
+.reg:last-child{border-bottom:0}
+.reg:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.reg .addr{font-size:12px;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.reg .name{font-size:20px;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;font-weight:400;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);transition:.25s;background:var(--bg)}
+.chip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px)}
+.chip.star{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.chip.star::after{content:" ★";font-size:10px}
+.js .reg:not(.in) .chip{opacity:0}
+.reg.in .chip{animation:pop .55s var(--ease) backwards;animation-delay:calc(var(--ci,0)*.05s + .25s)}
+@media(max-width:820px){.reg{grid-template-columns:1fr;gap:8px;padding:20px}}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
+.sticky{position:sticky;top:110px;align-self:start}
+.tl{position:relative;padding-left:34px}
+.tl::before,.tl::after{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px}
+.tl::before{background:var(--line)}
+.tl::after{background:linear-gradient(var(--accent),var(--accent3));transform-origin:top;transform:scaleY(var(--p,0));box-shadow:0 0 12px var(--accent)}
+.tl-item{position:relative;padding-bottom:54px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item .node{position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:background .6s,border-color .6s .2s}
+.tl-item.in .node{background:var(--accent);border-color:var(--accent);animation:pulse 2.6s 1s infinite}
+.tl-meta{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:500}
+.now{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:10px;letter-spacing:.1em;vertical-align:1px}
+.tl-item h3{font-size:28px;line-height:1.15;margin:8px 0 4px}
+.tl-item .sub{color:var(--muted);font-size:15px;margin-bottom:16px;font-weight:400}
+.bul li{position:relative;padding-left:20px;margin:8px 0;color:var(--muted);font-size:15px}
+.bul li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--accent);transition:width .4s var(--ease)}
+.bul li:hover::before{width:14px}
+@media(max-width:900px){.exp-grid{grid-template-columns:1fr;gap:40px}.sticky{position:static}}
+
+/* FLIGHT */
+.flight-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.badge{display:inline-block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:6px;background:color-mix(in srgb,var(--accent2) 14%,transparent);color:var(--accent2);margin-bottom:18px}
+.flight-grid h3{font-size:32px;line-height:1.1;margin-bottom:8px}
+.flight-grid .role{color:var(--muted);margin-bottom:22px}
+.fsm-body{padding:18px 20px 20px}
+#fsmSvg{width:100%;height:auto;display:block;overflow:visible}
+#fsmSvg text{font-family:var(--font);font-size:9px;font-weight:500;letter-spacing:.08em;fill:var(--dim)}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.state-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.st{font-size:10.5px;font-weight:500;letter-spacing:.06em;padding:7px 11px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.25s}
+.st:hover{color:var(--text);border-color:var(--muted);transform:translateY(-1px)}
+.st.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.state-info{margin-top:16px;padding:14px 16px;border-left:2px solid var(--accent);background:var(--bg2);border-radius:0 8px 8px 0;min-height:88px}
+.state-info .mono{color:var(--accent);margin-bottom:4px;display:block;font-weight:500}
+.state-info p{font-size:14px;color:var(--muted)}
+.state-info.swap{animation:rise .5s var(--ease)}
+.log{margin-top:14px;font-size:11.5px;color:var(--dim);line-height:1.7;height:84px;overflow:hidden;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.log b{color:var(--accent);font-weight:500}
+.mini{font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;padding:5px 10px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;transition:.25s}
+.mini:hover,.mini.on{color:var(--accent);border-color:var(--accent)}
+.note{font-size:11.5px;color:var(--dim);margin-top:14px}
+@media(max-width:960px){.flight-grid{grid-template-columns:1fr}}
+
+/* KERNEL LAB */
+.sched-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{font-size:11px;font-weight:500;letter-spacing:.05em;padding:8px 14px;background:transparent;border:0;color:var(--muted);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--accent);color:var(--bg)}
+.sched-top .sp{flex:1}
+.mini.hot{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 60%,transparent)}
+.mini.hot:hover{background:var(--hot);color:var(--bg)}
+.mini.hot:active{transform:scale(.94)}
+#sched{display:block;width:100%;height:200px}
+.sched-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sched-stats div{padding:16px 20px;border-right:1px solid var(--line)}
+.sched-stats div:last-child{border-right:0}
+.sched-stats .v{font-size:28px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.sched-stats .k{font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:8px}
+.tasktab{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.tt{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:12px;color:var(--muted);transition:transform .3s var(--ease),border-color .3s}
+.tt:hover{transform:translateY(-3px);border-color:var(--line2)}
+.tt b{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:500;margin-bottom:4px}
+.tt b i{width:9px;height:9px;border-radius:2px}
+@media(max-width:800px){.tasktab,.sched-stats{grid-template-columns:repeat(2,1fr)}.sched-stats div:nth-child(2){border-right:0}.sched-stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;position:relative;padding:30px 28px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out,border-color .4s}
+.js .card.reveal{transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s),transform .3s ease-out,border-color .4s}
+.card.big{grid-column:span 3}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 15%,transparent),transparent 60%)}
+.card:hover{border-color:var(--line2);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;color:var(--dim)}
+.card .num{font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;transition:letter-spacing .4s var(--ease)}
+.card:hover .num{letter-spacing:.2em}
+.card h3{font-size:24px;line-height:1.15;margin-bottom:8px}
+.card .plat{font-size:11px;font-weight:500;color:var(--accent3);margin-bottom:16px;text-transform:uppercase;letter-spacing:.09em}
+.card .bul{flex:1}
+.card .bul li{font-size:14px}
+.card .tags,.story .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:400;padding:3px 9px;border-radius:5px;background:var(--bg2);color:var(--muted);border:1px solid var(--line);transition:.3s}
+.card:hover .tag{border-color:var(--line2);color:var(--text)}
+@media(max-width:960px){.proj-grid{grid-template-columns:1fr}.card,.card.big{grid-column:auto}}
+
+/* FIELD NOTES (stories + photo mosaics) */
+.story{display:grid;grid-template-columns:.9fr 1.3fr;gap:56px;padding:68px 0;border-top:1px solid var(--line);align-items:start}
+.stories>.story:first-child{border-top:0;padding-top:0}
+.story.flip{grid-template-columns:1.3fr .9fr}
+.story.flip .story-text{order:2}
+.story-text{position:sticky;top:100px}
+.s-idx{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.story h3{font-size:clamp(26px,3vw,36px);line-height:1.12;margin:10px 0 8px}
+.story .when{font-size:13px;font-weight:500;color:var(--accent3);margin-bottom:16px}
+.story .lede2{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.mosaic{display:grid;gap:12px}
+.m1{grid-template-columns:1fr;grid-auto-rows:clamp(240px,34vw,400px)}
+.m2{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(220px,26vw,320px)}
+.m3{grid-template-columns:1.25fr 1fr;grid-auto-rows:clamp(150px,17vw,200px)}
+.m3 figure:first-child{grid-row:span 2}
+.m4{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(170px,19vw,240px)}
+.m5{grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,13vw,170px)}
+.m5 figure:nth-child(1){grid-column:span 4;grid-row:span 2}
+.m5 figure:nth-child(2),.m5 figure:nth-child(3){grid-column:span 2}
+.m5 figure:nth-child(4),.m5 figure:nth-child(5){grid-column:span 3}
+.flow{margin-top:24px}
+.flow li{position:relative;padding:11px 0 11px 42px;font-size:13px;font-weight:500;color:var(--muted);animation:lit 6s infinite calc(var(--i)*1.2s)}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:50%;translate:0 -50%;width:27px;height:27px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;background:var(--bg);animation:litb 6s infinite calc(var(--i)*1.2s)}
+.flow{counter-reset:f}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:13px;top:calc(50% + 15px);height:calc(100% - 30px);width:1px;background:var(--line2)}
+.flow small{display:block;font-size:11.5px;font-weight:400;color:var(--dim);margin-top:1px}
+@keyframes lit{0%,18%{color:var(--text)}30%,100%{color:var(--muted)}}
+@keyframes litb{0%,18%{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 45%,transparent)}30%,100%{border-color:var(--line2);color:var(--muted);box-shadow:none}}
+.sub-h{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:30px 0 18px}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.also-card{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:border-color .3s,transform .4s var(--ease)}
+.also-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.also-card .mono{color:var(--accent);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.also-card h5{font-size:22px;line-height:1.2;margin:8px 0 10px}
+.also-card p{font-size:14.5px;color:var(--muted)}
+.also-card figure{height:200px;margin-bottom:20px}
+@media(max-width:960px){
+  .story,.story.flip{grid-template-columns:1fr;gap:30px;padding:52px 0}
+  .story.flip .story-text{order:0}
+  .story-text{position:static}
+  .also{grid-template-columns:1fr}
+}
+@media(max-width:560px){.m3,.m4,.m2{grid-template-columns:1fr}.m3 figure:first-child{grid-row:auto}.m5{grid-template-columns:1fr 1fr}.m5 figure:nth-child(n){grid-column:auto;grid-row:auto}.m5 figure:nth-child(1){grid-column:span 2}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:12px;border:1px solid var(--line2);transform:scale(.96);transition:transform .55s var(--ease)}
+.lb.on img{transform:none}
+.lb p{font-size:13px;color:var(--muted);max-width:700px;text-align:center}
+.lb .x{position:absolute;top:22px;right:26px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:14px;transition:.25s}
+.lb .x:hover{border-color:var(--accent);color:var(--accent)}
+
+/* BACKGROUND */
+.bg-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:70px}
+.edu{border-top:1px solid var(--line)}
+.edu-row{display:grid;grid-template-columns:110px 1fr auto;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .45s var(--ease),background .3s}
+.edu-row:hover{padding-left:12px}
+.edu-row .yr{font-size:12px;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.edu-row h4{font-size:20px;line-height:1.25}
+.edu-row p{color:var(--muted);font-size:14px}
+.edu-row .sc{font-size:13px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.side h4.t{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin-bottom:16px}
+.lead-card{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin-bottom:40px;transition:border-color .3s,transform .4s var(--ease)}
+.lead-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.lead-card h5{font-size:22px;line-height:1.2}
+.lead-card .sub{color:var(--accent);font-size:11.5px;font-weight:500;margin-bottom:12px;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.lang{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:400}
+.lang small{color:var(--dim);font-size:11.5px;margin-left:10px;font-weight:400}
+.pips{display:flex;gap:4px}.pips i{width:18px;height:4px;border-radius:2px;background:var(--line2);transform-origin:left}.pips i.f{background:var(--accent)}
+.pips i:nth-child(1){--k:0}.pips i:nth-child(2){--k:1}.pips i:nth-child(3){--k:2}.pips i:nth-child(4){--k:3}
+.in .pips i.f{animation:pip .7s var(--ease) backwards;animation-delay:calc(.6s + var(--k)*.09s)}
+@media(max-width:900px){.bg-grid{grid-template-columns:1fr;gap:40px}.edu-row{grid-template-columns:1fr;gap:4px}.edu-row .sc{text-align:left}}
+
+/* CONTACT */
+#contact{padding:140px 0 100px;text-align:center}
+#contact h2{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.05em;font-weight:600}
+#contact .lead{margin:26px auto 0}
+.contact-actions{margin-top:42px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact-list{margin:70px auto 0;max-width:720px;border-top:1px solid var(--line);text-align:left}
+.contact-list a,.contact-list div{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),color .3s;font-size:15px;font-weight:400}
+.contact-list a:hover{padding-left:14px;color:var(--accent)}
+.contact-list span:first-child{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* boot overlay */
+.boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s,transform .9s var(--ease);cursor:pointer}
+.boot.off{opacity:0;visibility:hidden;transform:scale(1.04)}
+.boot pre{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.9;width:min(380px,86vw);white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.boot pre b{color:var(--accent);font-weight:500}
+.boot .bar{width:min(380px,86vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent3));animation:load 1.15s var(--ease) forwards}
+@keyframes load{to{width:100%}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:0 0}
+  .wi{transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="orbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#hero" class="logo">Aarya <span></span>Taru Portfolio</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Stack</a><a href="#experience">Experience</a>
+      <a href="#flight">Flight</a><a href="#kernel">Kernel Lab</a><a href="#projects">Projects</a><a href="#field">Field Notes</a><a href="#background">Background</a>
+    </div>
+    <div class="nav-r">
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
+      <a href="#contact" class="btn" style="padding:9px 16px">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="status mono reveal"><i></i><span>Pune, IN</span><span style="color:var(--dim)">·</span><span id="clock">--:--:--</span><span>IST</span></div>
+    <h1 class="reveal">Aarya Atul<em> Taru</em></h1>
+    <p class="hero-sub reveal d2">Head of Sensor Stack at Spaceborn, building systems <b>from circuits to the sky</b> — bare-metal drivers, custom kernels, RTOS and flight software on STM32 &amp; ESP32.</p>
+    <div class="typer reveal d2"><span class="pr">›</span><span>I build&nbsp;</span><span id="typed"></span><i class="caret"></i></div>
+    <div class="hero-tags mono reveal d2"><span>B.Tech E&amp;TC, PICT Pune</span><span>Firmware</span><span>Real-time systems</span><span>Avionics</span></div>
+    <div class="cta reveal d3">
+      <a href="#projects" class="btn primary">View work →</a>
+      <a href="Aarya_Taru_Resume_Nov.pdf" class="btn" download>Résumé ↓</a>
+    </div>
+
+    <div class="la-wrap reveal">
+      <div class="panel">
+        <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="mono">logic-analyzer · <b>4 digital + 1 analog</b></span><span class="sp"></span>
+          <span class="mono">UART 115200 8N1 · SPI mode 0</span></div>
+        <canvas id="la"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mrow" data-dir="-1"><div class="mtrack"></div></div>
+  <div class="mrow outline" data-dir="1"><div class="mtrack"></div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">01 · About</div><h2>Low-level by <em>choice.</em></h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="lede">I'm a third-year Electronics &amp; Telecommunication student at PICT, specializing in STM32 and ESP32 development — from register-level drivers up to the kernel that schedules them.</p>
+        <p>My work spans firmware engineering, bare-metal driver development, custom kernel and RTOS development, sensor integration and hardware-software interfacing. I've written flight software for a CanSat, lead the Sensor Stack team at Spaceborn, and I'm most interested in low-level firmware, embedded architecture and real-time systems.</p>
+      </div>
+      <div class="about-side reveal d1">
+        <figure class="portrait" data-src="images/profile.jpg"><img src="images/profile.jpg" alt="Portrait of Aarya Taru" loading="lazy"></figure>
+        <ul class="facts">
+          <li><span>Location</span><span>Pune, Maharashtra</span></li>
+          <li><span>Studying</span><span>B.Tech E&amp;TC · 2024–2028</span></li>
+          <li><span>Institute</span><span>Pune Institute of Computer Technology</span></li>
+          <li><span>Specialization</span><span>STM32 · ESP32 · PCB design</span></li>
+          <li><span>Focus</span><span>Firmware · RTOS · Avionics</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n"><span data-count="8.82" data-dec="2">8.82</span></div><div class="l">CGPA at PICT</div></div>
+      <div class="stat"><div class="n"><span data-count="3">3</span></div><div class="l">Roles at Spaceborn — Intern → Co-Head → Head</div></div>
+      <div class="stat"><div class="n"><span data-count="1">1</span></div><div class="l">CanSat launched &amp; recovered</div></div>
+      <div class="stat"><div class="n"><span data-count="8">8</span></div><div class="l">Firmware &amp; hardware projects</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">02 · Technical strengths</div><h2>The <em>register map.</em></h2>
+      <p class="lead">Everything I work with, laid out the way a datasheet would.</p></div>
+    <div class="regmap">
+      <div class="reg reveal"><span class="addr">0x00</span><span class="name">Programming</span><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Embedded C</span><span class="chip">Python</span></div></div>
+      <div class="reg reveal"><span class="addr">0x04</span><span class="name">Microcontrollers</span><div class="chips"><span class="chip star">STM32</span><span class="chip star">ESP32</span><span class="chip">PIC18</span><span class="chip">8051</span><span class="chip">RP2040 (Pi Pico)</span><span class="chip">Teensy 4.1</span></div></div>
+      <div class="reg reveal"><span class="addr">0x08</span><span class="name">Firmware</span><div class="chips"><span class="chip">Bare-metal</span><span class="chip">Device drivers</span><span class="chip">Kernel development</span><span class="chip">RTOS</span><span class="chip">Task scheduling</span><span class="chip">Interrupt handling</span></div></div>
+      <div class="reg reveal"><span class="addr">0x0C</span><span class="name">Communication</span><div class="chips"><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I2C</span><span class="chip">LoRa</span></div></div>
+      <div class="reg reveal"><span class="addr">0x10</span><span class="name">Hardware</span><div class="chips"><span class="chip">PCB design</span><span class="chip">Sensor integration</span><span class="chip">Hardware debugging</span><span class="chip">Peripheral interfacing</span><span class="chip">Power supply design</span></div></div>
+      <div class="reg reveal"><span class="addr">0x14</span><span class="name">Tools</span><div class="chips"><span class="chip">STM32CubeIDE</span><span class="chip">KiCad</span><span class="chip">Proteus</span><span class="chip">Multisim</span><span class="chip">VS Code</span><span class="chip">GitHub</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap exp-grid">
+    <div class="sticky reveal">
+      <div class="eyebrow">03 · Experience</div>
+      <h2><em>Spaceborn</em></h2>
+      <p class="lead">Three roles across the core software stack — from testing the kernel, to coordinating its integration, to leading the sensor drivers beneath it.</p>
+    </div>
+    <div class="tl">
+      <article class="tl-item reveal"><span class="node"></span>
+        <div class="tl-meta">Role 01</div>
+        <h3>Core Systems Intern</h3><p class="sub">Kernel and RTOS Development</p>
+        <ul class="bul">
+          <li>Contributed to custom kernel and Real-Time Operating System (RTOS) development.</li>
+          <li>Worked on kernel testing, debugging, and system-level validation.</li>
+          <li>Assisted in integrating core system components and firmware modules.</li>
+          <li>Participated in evaluating system functionality and reliability through testing.</li>
+        </ul></article>
+      <article class="tl-item reveal"><span class="node"></span>
+        <div class="tl-meta">Role 02</div>
+        <h3>Co-Head, Kernel</h3><p class="sub">Kernel Engineering and System Integration</p>
+        <ul class="bul">
+          <li>Coordinated kernel development and integration activities across multiple engineering departments.</li>
+          <li>Oversaw compatibility between kernel components and subsystem modules.</li>
+          <li>Worked on cross-department integration, debugging, and resolving system-level issues.</li>
+        </ul></article>
+      <article class="tl-item reveal"><span class="node"></span>
+        <div class="tl-meta">Role 03<span class="now">Current</span></div>
+        <h3>Head, Sensor Stack</h3><p class="sub">Bare-Metal Drivers and Sensor Integration</p>
+        <ul class="bul">
+          <li>Led sensor-stack development, driver implementation, and integration activities.</li>
+          <li>Developed and tested bare-metal drivers for different sensors and microcontroller architectures.</li>
+          <li>Worked on low-level peripheral interfacing, communication protocols, and hardware-software integration.</li>
+          <li>Coordinated sensor testing, debugging, and validation across the sensor stack.</li>
+        </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHT -->
+<section id="flight">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">04 · Flight software</div><h2>Up, and <em>back down.</em></h2></div>
+    <div class="flight-grid">
+      <div class="reveal">
+        <span class="badge">Team Lead</span>
+        <h3>Team Nakshatra</h3>
+        <p class="role">IN-SPACe Model Rocketry &amp; CanSat Competition — Avionics and Flight Software</p>
+        <ul class="bul">
+          <li>Led Team Nakshatra; primary responsibility for embedded coding, flight software development, and algorithm design.</li>
+          <li>Developed flight algorithms and firmware for mission operations, autonomous flight-state transitions, and system control.</li>
+          <li>Implemented sensor interfacing, telemetry handling, flight monitoring, and deployment logic.</li>
+          <li>Integrated and tested flight software with onboard hardware and avionics subsystems.</li>
+          <li>Cleared competition rounds, followed by the successful launch and recovery of the CanSat.</li>
+        </ul>
+      </div>
+      <div class="panel reveal d1">
+        <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono">flight_state.fsm</span><span class="sp"></span><button class="mini on" id="fsmPlay">Pause</button></div>
+        <div class="fsm-body">
+          <svg id="fsmSvg" viewBox="0 0 620 220" aria-label="Illustrative altitude profile with flight states">
+            <line x1="0" y1="190" x2="620" y2="190" stroke="var(--line2)" stroke-width="1"/>
+            <text x="2" y="12">ALTITUDE</text><text x="570" y="206">TIME →</text>
+            <path id="trajBase" d="M10 190 L70 190 C120 190 150 30 250 26 C330 22 360 70 410 110 C450 142 480 186 530 190 L610 190" fill="none" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <path id="trajDone" d="M10 190 L70 190 C120 190 150 30 250 26 C330 22 360 70 410 110 C450 142 480 186 530 190 L610 190" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 2000"/>
+            <g id="trajMarks"></g>
+            <circle id="ring" class="ring" r="6" cx="10" cy="190" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <circle id="rocket" r="6" cx="10" cy="190" fill="var(--accent)" style="filter:drop-shadow(0 0 8px var(--accent))"/>
+          </svg>
+          <div class="state-row" id="stateRow"></div>
+          <div class="state-info" id="stInfo"><span class="mono" id="stName"></span><p id="stDesc"></p></div>
+          <pre class="log" id="fsmLog"></pre>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal">// illustrative model of a typical flight-state machine — not mission code.</p>
+  </div>
+</section>
+
+<!-- KERNEL LAB -->
+<section id="kernel">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">05 · Kernel lab</div><h2>Scheduling, <em>visualised.</em></h2>
+      <p class="lead">An interactive sketch of the ideas behind kernel work — priorities, preemption, time-slicing and interrupts. Switch policies, fire an ISR, and watch deadlines.</p></div>
+    <div class="panel reveal">
+      <div class="sched-top">
+        <div class="seg" id="policy"><button class="on" data-p="prio">Priority · preemptive</button><button data-p="rr">Round-robin · slice 2</button></div>
+        <span class="sp"></span>
+        <button class="mini hot" id="isrBtn">⚡ Fire ISR</button>
+        <button class="mini" id="schedPause">Pause</button>
+        <button class="mini" id="schedReset">Reset</button>
+      </div>
+      <canvas id="sched"></canvas>
+      <div class="sched-stats">
+        <div><div class="v" id="sTick">0</div><div class="k">Ticks</div></div>
+        <div><div class="v" id="sLoad">0%</div><div class="k">CPU busy</div></div>
+        <div><div class="v" id="sCtx">0</div><div class="k">Context switches</div></div>
+        <div><div class="v" id="sMiss">0</div><div class="k">Deadline misses</div></div>
+      </div>
+    </div>
+    <div class="tasktab reveal">
+      <div class="tt"><b><i style="background:var(--hot)"></i>ISR</b>top priority · 1 tick</div>
+      <div class="tt"><b><i style="background:var(--accent)"></i>sensor_read</b>T=5 · C=1 · prio 1</div>
+      <div class="tt"><b><i style="background:var(--accent3)"></i>telemetry_tx</b>T=8 · C=2 · prio 2</div>
+      <div class="tt"><b><i style="background:var(--accent2)"></i>logger</b>T=12 · C=4 · prio 3</div>
+    </div>
+    <p class="note reveal">// teaching model for the concepts — not the code of my RTOS. Deadline = period; a miss is counted when a new job is released before the previous one finished.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">06 · Projects</div><h2>Selected <em>work.</em></h2></div>
+    <div class="proj-grid">
+      <article class="card big reveal">
+        <div class="top"><span class="num">01</span><span class="mono">Embedded Systems</span></div>
+        <h3>Custom RTOS / Kernel</h3><div class="plat">ARM Cortex-M4</div>
+        <ul class="bul"><li>Developed a custom RTOS for ARM Cortex-M4-based microcontrollers using Embedded C.</li><li>Worked on kernel architecture, task scheduling, interrupt handling, and inter-task communication.</li></ul>
+        <div class="tags"><span class="tag">Embedded C</span><span class="tag">Cortex-M4</span><span class="tag">Scheduler</span><span class="tag">IPC</span><span class="tag">Interrupts</span></div>
+      </article>
+      <article class="card big reveal d1">
+        <div class="top"><span class="num">02</span><span class="mono">Avionics</span></div>
+        <h3>CanSat Avionics &amp; Ground Control System</h3><div class="plat">Flight Software · Telemetry · Custom PCB</div>
+        <ul class="bul"><li>Designed and developed a complete CanSat avionics system and Ground Control System, integrating multiple sensors and communication modules.</li><li>Flight software for state transitions, telemetry and deployment logic — taken through to launch and recovery.</li></ul>
+        <div class="tags"><span class="tag">Flight software</span><span class="tag">Sensors</span><span class="tag">Telemetry</span><span class="tag">GCS</span><span class="tag">PCB</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="top"><span class="num">03</span><span class="mono">Safety · Hardware</span></div>
+        <h3>Women Safety Device</h3><div class="plat">Raspberry Pi Pico · GSM · Custom PCB</div>
+        <ul class="bul"><li>Developed a Pi Pico-based emergency alert system with GSM connectivity.</li><li>Designed a custom PCB and implemented SOS SMS/call functionality with sensor-triggered buzzer and LED alerts.</li></ul>
+        <div class="tags"><span class="tag">RP2040</span><span class="tag">GSM</span><span class="tag">GPS</span><span class="tag">PCB</span></div>
+      </article>
+      <article class="card reveal d1">
+        <div class="top"><span class="num">04</span><span class="mono">Sensors · ML</span></div>
+        <h3>Gesture Recognition</h3><div class="plat">MPU6050 · Python · Machine Learning</div>
+        <ul class="bul"><li>Real-time hand-gesture classification from raw MPU6050 motion data.</li><li>Python pipeline covering data collection, model training and single-shot prediction over serial.</li></ul>
+        <div class="tags"><span class="tag">MPU6050</span><span class="tag">Python</span><span class="tag">Classifier</span></div>
+      </article>
+      <article class="card reveal d2">
+        <div class="top"><span class="num">05</span><span class="mono">AI + Embedded</span></div>
+        <h3>Smart Soil Testing System</h3><div class="plat">ESP32 · Sensors · Machine Learning</div>
+        <ul class="bul"><li>Developed an ESP32-based soil analysis system integrating moisture and pH sensors.</li><li>Combined sensor data acquisition with machine-learning based soil analysis for crop and fertilizer recommendations.</li></ul>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">pH sensor</span><span class="tag">Moisture sensor</span><span class="tag">ML</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="top"><span class="num">06</span><span class="mono">Hardware</span></div>
+        <h3>PCB Design &amp; Hardware</h3><div class="plat">KiCad · STM32F103 · Power Electronics</div>
+        <ul class="bul"><li>Designed custom PCBs including STM32F103-based boards, power supply circuits, and buck converters.</li><li>Worked on SMD assembly, hardware debugging, and board testing.</li></ul>
+        <div class="tags"><span class="tag">KiCad</span><span class="tag">STM32F103</span><span class="tag">Buck converter</span><span class="tag">SMD</span></div>
+      </article>
+      <article class="card reveal d1">
+        <div class="top"><span class="num">07</span><span class="mono">Robotics</span></div>
+        <h3>ESP32 Robotic Car</h3><div class="plat">ESP32 · Embedded Control</div>
+        <ul class="bul"><li>Developed an ESP32-based robotic car with embedded control logic and motor interfacing.</li></ul>
+        <div class="tags"><span class="tag">ESP32</span><span class="tag">Motor control</span></div>
+      </article>
+      <article class="card reveal d2">
+        <div class="top"><span class="num">08</span><span class="mono">Drones</span></div>
+        <h3>Drone Telemetry &amp; Object Detection</h3><div class="plat">India Space Academy · Winter Programme</div>
+        <ul class="bul"><li>Report on a drone navigator's telemetry system with object detection for rescue operations.</li><li>Case study of the control systems used in VTOL drones.</li></ul>
+        <div class="tags"><span class="tag">Drones</span><span class="tag">Object detection</span><span class="tag">VTOL</span><span class="tag">Control systems</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD NOTES -->
+<section id="field">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">07 · Field notes</div><h2>Built, tested, <em>shown.</em></h2>
+      <p class="lead">The hardware on the bench, the work in the field, and the workshops I've taught. Click any photo to enlarge.</p></div>
+
+    <div class="stories">
+      <!-- 01 CanSat -->
+      <article class="story reveal">
+        <div class="story-text">
+          <div class="s-idx">01 · CanSat</div>
+          <h3>Avionics and ground control, end to end</h3>
+          <div class="when">IN-SPACe Model Rocketry &amp; CanSat Competition</div>
+          <p class="lede2">Over several months, I designed and developed a complete CanSat avionics system and Ground Control System — integrating multiple sensors and communication modules — then took it through the competition rounds to launch and recovery.</p>
+          <ul class="bul">
+            <li>Flight software for state transitions, telemetry and deployment logic.</li>
+            <li>Custom avionics boards, regulated power and the CanSat enclosure, integrated and tested together.</li>
+            <li>A ground control side for receiving and monitoring telemetry.</li>
+          </ul>
+          <div class="tags"><span class="tag">Avionics</span><span class="tag">Flight software</span><span class="tag">Telemetry</span><span class="tag">GCS</span></div>
+        </div>
+        <div class="mosaic m5">
+          <figure data-src="images/cansat-flight.jpg"><img src="images/cansat-flight.jpg" alt="Yellow CanSat with ISRO and PICT markings at the competition" loading="lazy"><figcaption>The CanSat at the IN-SPACe competition</figcaption></figure>
+          <figure data-src="images/cansat-pcb.jpg"><img src="images/cansat-pcb.jpg" alt="Custom flight avionics board with sensors and GPS" loading="lazy"><figcaption>Flight avionics board</figcaption></figure>
+          <figure data-src="images/cansat-gcs.jpg"><img src="images/cansat-gcs.jpg" alt="Ground-side board with antenna" loading="lazy"><figcaption>Ground-side communication board</figcaption></figure>
+          <figure data-src="images/cansat-blue.jpg"><img src="images/cansat-blue.jpg" alt="Blue printed CanSat enclosure" loading="lazy"><figcaption>Enclosure build</figcaption></figure>
+          <figure data-src="images/cansat-inside.jpg"><img src="images/cansat-inside.jpg" alt="CanSat internals with buck converter and wiring" loading="lazy"><figcaption>Inside the stack — power and wiring</figcaption></figure>
+        </div>
+      </article>
+
+      <!-- 02 Women safety -->
+      <article class="story flip reveal">
+        <div class="story-text">
+          <div class="s-idx">02 · Project-Based Learning</div>
+          <h3>Women Safety Device</h3>
+          <div class="when">Raspberry Pi Pico · GSM · Custom PCB</div>
+          <p class="lede2">An emergency alert device that raises an SOS by SMS or call over GSM, with sensor-triggered buzzer and LED alerts — built around a Pi Pico on a PCB I designed.</p>
+          <ul class="bul">
+            <li>Pi Pico firmware tying together the SOS button, sensors and alert outputs.</li>
+            <li>GSM module for SMS and call, with a GPS module for location.</li>
+            <li>Custom PCB layout, then assembly with the sensor modules.</li>
+          </ul>
+          <div class="tags"><span class="tag">RP2040</span><span class="tag">SIM800L</span><span class="tag">GPS</span><span class="tag">PCB</span></div>
+        </div>
+        <div class="mosaic m3">
+          <figure data-src="images/womensafety-board.jpg"><img src="images/womensafety-board.jpg" alt="Close-up of the Pi Pico, GSM, GPS and sensor modules on the board" loading="lazy"><figcaption>Pi Pico, GSM, GPS and sensor modules</figcaption></figure>
+          <figure data-src="images/womensafety-device.jpg"><img src="images/womensafety-device.jpg" alt="Assembled Women Safety Device on its base" loading="lazy"><figcaption>The assembled device</figcaption></figure>
+          <figure data-src="images/womensafety-pcb.jpg"><img src="images/womensafety-pcb.jpg" alt="Custom PCB held up to the light" loading="lazy"><figcaption>The custom PCB</figcaption></figure>
+        </div>
+      </article>
+
+      <!-- 03 Gesture -->
+      <article class="story reveal">
+        <div class="story-text">
+          <div class="s-idx">03 · Sensors → ML</div>
+          <h3>From raw sensors to real-time predictions</h3>
+          <div class="when">MPU6050 · Python · Gesture classification</div>
+          <p class="lede2">A gesture-recognition pipeline: raw motion data from an MPU6050 goes in, a recognised gesture comes out in real time.</p>
+          <ol class="flow">
+            <li style="--i:0">MPU6050 streams raw motion data<small>over a serial connection</small></li>
+            <li style="--i:1">collect_gesture.py<small>record labelled samples</small></li>
+            <li style="--i:2">train_classifier.py<small>fit scaler, label encoder and model</small></li>
+            <li style="--i:3">single_predict.py<small>perform one gesture for 2 seconds → prediction</small></li>
+          </ol>
+        </div>
+        <div class="mosaic m1">
+          <figure data-src="images/gesture-demo.jpg"><img src="images/gesture-demo.jpg" alt="MPU6050 sensor in hand with the prediction script running on a laptop" loading="lazy"><figcaption>Live demo — one gesture, one prediction</figcaption></figure>
+        </div>
+      </article>
+
+      <!-- 04 ISA -->
+      <article class="story flip reveal">
+        <div class="story-text">
+          <div class="s-idx">04 · Internship</div>
+          <h3>Advanced Drone Technology</h3>
+          <div class="when">India Space Academy (Dept. of Space Education) · Jan 6 – Feb 1, 2026</div>
+          <p class="lede2">A four-week Winter Training Programme covering drone design, flight control systems and real-world applications, with project work submitted at the end.</p>
+          <ul class="bul">
+            <li><b style="font-weight:500;color:var(--text)">Drone Navigator's Telemetry System:</b> object detection for rescue operations.</li>
+            <li><b style="font-weight:500;color:var(--text)">VTOL Control Systems:</b> a case study of the control systems used in VTOL drones.</li>
+          </ul>
+          <div class="tags"><span class="tag">Drones</span><span class="tag">Object detection</span><span class="tag">VTOL</span><span class="tag">Flight control</span></div>
+        </div>
+        <div class="mosaic m2">
+          <figure data-src="images/isa-detection-1.jpg"><img src="images/isa-detection-1.jpg" alt="Object detection running on a test image" loading="lazy"><figcaption>Object detection experiment</figcaption></figure>
+          <figure data-src="images/isa-detection-2.jpg"><img src="images/isa-detection-2.jpg" alt="Detection output and code in the editor" loading="lazy"><figcaption>Inference output</figcaption></figure>
+        </div>
+      </article>
+
+      <!-- 05 Teaching -->
+      <article class="story reveal">
+        <div class="story-text">
+          <div class="s-idx">05 · Teaching</div>
+          <h3>Workshops I've led</h3>
+          <div class="when">PICT · PICT NAKSHATRA</div>
+          <p class="lede2">Helping other students get comfortable with embedded systems and PCB design.</p>
+          <ul class="bul">
+            <li><b style="font-weight:500;color:var(--text)">Exploring Microcontrollers &amp; Embedded Systems</b> — a two-day workshop (Nov 2026) introducing development boards such as ESP32 and STM32.</li>
+            <li><b style="font-weight:500;color:var(--text)">KiCad for PCB design</b> — a two-day PICT NAKSHATRA workshop introducing the EDA tool that forms the foundation of PCB development.</li>
+          </ul>
+          <div class="tags"><span class="tag">Microcontrollers</span><span class="tag">ESP32</span><span class="tag">STM32</span><span class="tag">KiCad</span></div>
+        </div>
+        <div class="mosaic m4">
+          <figure data-src="images/workshop-mcu-1.jpg"><img src="images/workshop-mcu-1.jpg" alt="Presenting the microcontroller workshop" loading="lazy"><figcaption>Microcontroller workshop — development boards</figcaption></figure>
+          <figure data-src="images/workshop-mcu-2.jpg"><img src="images/workshop-mcu-2.jpg" alt="Classroom full of participants at the microcontroller workshop" loading="lazy"><figcaption>A full classroom</figcaption></figure>
+          <figure data-src="images/workshop-kicad.jpg"><img src="images/workshop-kicad.jpg" alt="Demonstrating KiCad on the projector" loading="lazy"><figcaption>KiCad workshop</figcaption></figure>
+          <figure data-src="images/kicad-board.jpg"><img src="images/kicad-board.jpg" alt="KiCad 3D render of a regulator board for the workshop" loading="lazy"><figcaption>Workshop board in KiCad</figcaption></figure>
+        </div>
+      </article>
+    </div>
+
+    <h4 class="sub-h reveal">Beyond the bench</h4>
+    <div class="also reveal">
+      <article class="also-card">
+        <span class="mono">Review paper · 7 pages</span>
+        <h5>Black Holes as Neutrino Factories?</h5>
+        <p>A write-up on the intersection of astrophysics and particle physics — how ultralight bosons forming clouds around rotating black holes could source high-energy neutrinos.</p>
+      </article>
+      <article class="also-card">
+        <figure data-src="images/moon.jpg"><img src="images/moon.jpg" alt="Photograph of the Moon" loading="lazy"><figcaption>The Moon, captured by me</figcaption></figure>
+        <span class="mono">Astrophotography</span>
+        <h5>Night-sky tips for beginners</h5>
+        <p>Practical advice for capturing the night sky with a DSLR or mirrorless camera.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section id="background">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">08 · Background</div><h2>Education &amp; <em>community.</em></h2></div>
+    <div class="bg-grid">
+      <div class="edu reveal">
+        <div class="edu-row"><span class="yr">2024 – 2028</span><div><h4>B.Tech, Electronics &amp; Telecommunication Engineering</h4><p>Pune Institute of Computer Technology (PICT), Pune</p></div><span class="sc">CGPA 8.82</span></div>
+        <div class="edu-row"><span class="yr">2022 – 2024</span><div><h4>HSC, Class XII</h4><p>MTES Junior College, Erandawane, Pune</p></div><span class="sc">85%</span></div>
+        <div class="edu-row"><span class="yr">2021 – 2022</span><div><h4>SSC, Class X</h4><p>MIT VGS, Kothrud, Pune</p></div><span class="sc">93.6%</span></div>
+      </div>
+      <div class="side reveal d1">
+        <h4 class="t">Leadership &amp; volunteering</h4>
+        <div class="lead-card">
+          <h5>PICT NAKSHATRA Club</h5><div class="sub">Student Coordinator</div>
+          <ul class="bul"><li>Organized technical events, astronomy-related activities, and student initiatives.</li><li>Coordinated students, volunteers, and organizing teams for planning and execution.</li><li>Outreach, event management, and student engagement.</li></ul>
+        </div>
+        <h4 class="t">Languages</h4>
+        <div class="lang"><span>English<small>Fluent</small></span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
+        <div class="lang"><span>Hindi<small>Fluent</small></span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
+        <div class="lang"><span>Spanish<small>Intermediate</small></span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
+        <div class="lang"><span>German<small>Basic</small></span><span class="pips"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center">09 · Contact</div>
+    <h2 class="reveal">Let's build something<br>that <em>boots.</em><span class="caret"></span></h2>
+    <p class="lead reveal d2">Open to conversations about firmware, RTOS, avionics and embedded hardware.</p>
+    <div class="contact-actions reveal d3">
+      <a class="btn primary" href="mailto:aaryataru06@gmail.com">Say hello →</a>
+      <button class="btn" id="copyMail">Copy email</button>
+    </div>
+    <div class="contact-list reveal">
+      <a href="mailto:aaryataru06@gmail.com"><span>Email</span><span>aaryataru06@gmail.com</span></a>
+      <a href="https://www.linkedin.com/in/aarya-taru-202a0832b/" target="_blank" rel="noopener"><span>LinkedIn</span><span>/in/aarya-taru ↗</span></a>
+      <!-- TODO: replace with your actual GitHub profile URL -->
+      <a class="gh-link" href="https://github.com/" target="_blank" rel="noopener"><span>GitHub</span><span>github.com ↗</span></a>
+      <div><span>Location</span><span>Pune, Maharashtra, India</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>© <span id="yr"></span> Aarya Atul Taru</span><span>Hand-built · no frameworks · 0 dependencies*</span></div></footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" aria-hidden="true"><button class="x" aria-label="Close">✕</button><img alt=""><p></p></div>
+
+<script>
+(()=>{
+'use strict';
+window.__ready=true;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+const root=document.documentElement;
+const mod=(a,n)=>((a%n)+n)%n;
+const FONT=getComputedStyle(root).getPropertyValue('--font').trim();
+let redrawStatics=()=>{};
+
+/* ---------- theme & colors ---------- */
+let C={};
+function readColors(){const s=getComputedStyle(root),g=n=>s.getPropertyValue(n).trim();
+  C={bg:g('--bg'),panel:g('--panel'),line:g('--line'),line2:g('--line2'),text:g('--text'),muted:g('--muted'),dim:g('--dim'),a:g('--accent'),b:g('--accent2'),c:g('--accent3'),hot:g('--hot')};}
+try{const t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+readColors();
+let rot=0;
+$('#theme').addEventListener('click',function(){
+  const next=root.getAttribute('data-theme')==='light'?'dark':'light';
+  root.setAttribute('data-theme',next); try{localStorage.setItem('theme',next);}catch(e){}
+  rot+=180;this.style.rotate=rot+'deg';
+  readColors(); redrawStatics();
+});
+
+/* ---------- helpers ---------- */
+function fit(cv){const dpr=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,w,h};}
+function visibility(el,cb){new IntersectionObserver(es=>cb(es[0].isIntersecting),{threshold:0.05}).observe(el);}
+function loopWhenVisible(el,fn){
+  let vis=false,running=false,last=0;
+  const frame=t=>{if(!vis){running=false;return;}const dt=Math.min(t-last,250);last=t;fn(t,dt);requestAnimationFrame(frame);};
+  visibility(el,v=>{vis=v;if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame);}});
+}
+
+/* ---------- split headings into masked words ---------- */
+function split(el){
+  el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+  let n=0;
+  const walk=node=>{
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType===3){
+        const frag=document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+          const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+          const i=document.createElement('span');i.className='wi';i.style.setProperty('--i',n++);i.textContent=part;
+          w.appendChild(i);frag.appendChild(w);
+        });
+        node.replaceChild(frag,ch);
+      }else if(ch.nodeType===1&&ch.tagName==='EM'){walk(ch);}
+    });
+  };
+  walk(el);el.classList.add('split');
+}
+$$('h1,h2').forEach(split);
+
+/* ---------- stagger indexes ---------- */
+$$('.facts,.stats,.edu,.contact-list,.tasktab,.hero-tags,.bul,.side,.mosaic').forEach(c=>{
+  c.setAttribute('data-stagger','');[...c.children].forEach((ch,i)=>ch.style.setProperty('--i',i));});
+$$('.chips').forEach(c=>[...c.children].forEach((ch,i)=>ch.style.setProperty('--ci',i)));
+
+/* ---------- about lede: words light up on scroll ---------- */
+const lede=$('.lede'),sw=[];
+if(lede){
+  const words=lede.textContent.trim().split(/\s+/);lede.textContent='';
+  words.forEach((w,i)=>{const s=document.createElement('span');s.className='sw'+(reduce?' lit':'');s.textContent=w;lede.appendChild(s);
+    if(i<words.length-1)lede.appendChild(document.createTextNode(' '));sw.push(s);});
+}
+let lastLit=-1;
+function ledeProgress(){
+  if(!lede||reduce)return;
+  const r=lede.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.35+r.height)));
+  const lit=Math.round(p*sw.length);
+  if(lit===lastLit)return;lastLit=lit;
+  sw.forEach((s,i)=>s.classList.toggle('lit',i<lit));
+}
+
+/* ---------- clock / year ---------- */
+const clock=$('#clock');
+const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false});
+tick();setInterval(tick,1000);
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- scroll: progress, nav, timeline ---------- */
+const prog=$('#progress'),nav=$('nav'),tlEl=$('.tl');
+function tlProgress(){
+  if(!tlEl)return;
+  if(reduce){tlEl.style.setProperty('--p',1);return;}
+  const r=tlEl.getBoundingClientRect();
+  tlEl.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.72-r.top)/r.height)).toFixed(3));
+}
+function onScroll(){
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  nav.classList.toggle('scrolled',h.scrollTop>10);
+  tlProgress();ledeProgress();
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* ---------- reveal, counters, nav spy ---------- */
+function countUp(el){
+  const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);
+  if(reduce){el.textContent=to.toFixed(dec);return;}
+  const t0=performance.now(),d=1500;
+  (function f(n){const k=Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f);})(t0);
+}
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);rio.unobserve(e.target);}}),{threshold:.1});
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');sio.unobserve(e.target);}}),{threshold:.04});
+const links=$$('.links a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>spy.observe(s));
+
+/* ---------- typewriter ---------- */
+function typer(){
+  const el=$('#typed'),roles=['bare-metal drivers','custom RTOS kernels','flight software','sensor stacks','custom PCBs','things that boot'];
+  if(reduce){el.textContent=roles[0];return;}
+  let r=0,c=0,del=false;
+  (function t(){
+    const w=roles[r];c+=del?-1:1;el.textContent=w.slice(0,c);
+    let d=del?32:68;
+    if(!del&&c===w.length){del=true;d=1700;}
+    else if(del&&c===0){del=false;r=(r+1)%roles.length;d=380;}
+    setTimeout(t,d);
+  })();
+}
+
+/* ---------- start everything once boot is done ---------- */
+let began=false;
+function begin(){
+  if(began)return;began=true;
+  $$('.reveal').forEach(el=>rio.observe(el));
+  $$('main section').forEach(s=>sio.observe(s));
+  typer();
+}
+
+/* ---------- card tilt + hover glow ---------- */
+$$('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    if(fine&&!reduce){c.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg');}
+  });
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+});
+
+/* ---------- magnetic buttons ---------- */
+if(fine&&!reduce){
+  $$('.btn,.icon-btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      b.style.setProperty('--tx',((e.clientX-r.left-r.width/2)*.28).toFixed(1)+'px');
+      b.style.setProperty('--ty',((e.clientY-r.top-r.height/2)*.4).toFixed(1)+'px');});
+    b.addEventListener('pointerleave',()=>{b.style.setProperty('--tx','0px');b.style.setProperty('--ty','0px');});
+  });
+}
+
+/* ---------- lightbox ---------- */
+(function(){
+  const lb=$('#lb'),img=$('img',lb),cap=$('p',lb);
+  function open(fig){
+    const im=$('img',fig);if(!im||fig.classList.contains('missing'))return;
+    img.src=im.currentSrc||im.src;img.alt=im.alt;
+    const fc=$('figcaption',fig);cap.textContent=fc?fc.textContent:im.alt;
+    lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  }
+  function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  $$('figure').forEach(f=>f.addEventListener('click',()=>open(f)));
+  lb.addEventListener('click',close);
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+
+/* ---------- copy email ---------- */
+$('#copyMail').addEventListener('click',async function(){
+  const m='aaryataru06@gmail.com';
+  try{await navigator.clipboard.writeText(m);}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+  const o=this.textContent;this.textContent='Copied ✓';setTimeout(()=>this.textContent=o,1600);
+});
+
+/* =========================================================
+   SKILL MARQUEE (speeds up with scroll velocity)
+   ========================================================= */
+(function(){
+  const box=$('.marquee');if(!box)return;
+  const items=['STM32','ESP32','ARM Cortex-M4','Custom RTOS','Bare-metal drivers','Flight software','UART','SPI','I2C','LoRa','KiCad','PCB design','Interrupts','Task scheduling','Sensor stacks','RP2040'];
+  const rows=$$('.mrow',box).map((el,i)=>{
+    const list=i%2?[...items].reverse():items;
+    const html=list.map(t=>`<span>${t}</span>`).join('');
+    const tr=$('.mtrack',el);tr.innerHTML=html+html;
+    return{tr,dir:+el.dataset.dir,x:0,half:0};
+  });
+  const measure=()=>rows.forEach(r=>{r.half=r.tr.scrollWidth/2;if(r.dir>0&&r.x===0)r.x=-r.half*.4;});
+  measure();addEventListener('resize',measure);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  if(reduce)return;
+  let hover=false,lastY=scrollY,vel=0,slow=1;
+  box.addEventListener('pointerenter',()=>hover=true);box.addEventListener('pointerleave',()=>hover=false);
+  loopWhenVisible(box,(t,dt)=>{
+    const dy=Math.min(Math.abs(scrollY-lastY),160);lastY=scrollY;
+    vel+=((dy/Math.max(dt,1)*1000)-vel)*.08;
+    slow+=((hover?0.12:1)-slow)*.08;
+    const speed=(42+Math.min(vel,2200)*.3)*slow*dt/1000;
+    rows.forEach(r=>{
+      r.x+=r.dir*speed;
+      if(r.dir<0&&r.x<=-r.half)r.x+=r.half;
+      if(r.dir>0&&r.x>=0)r.x-=r.half;
+      r.tr.style.transform=`translate3d(${r.x.toFixed(2)}px,0,0)`;
+    });
+  });
+})();
+
+/* =========================================================
+   LOGIC ANALYZER (hero)
+   ========================================================= */
+let drawLA=()=>{};
+(function(){
+  const cv=$('#la');if(!cv)return;
+  const SW=9,BLOCK=24,uartMsg='AARYA',spiMsg='STM32',K=uartMsg.length,N=BLOCK*K,period=N*SW;
+  const cs=Array(N).fill(1),sck=Array(N).fill(0),mosi=Array(N).fill(0),tx=Array(N).fill(1);
+  const labU=[],labS=[];
+  const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(2,'0');
+  for(let k=0;k<K;k++){
+    const o=k*BLOCK,u=uartMsg.charCodeAt(k),m=spiMsg.charCodeAt(k);
+    tx[o+4]=0;tx[o+5]=0;
+    for(let i=0;i<8;i++){const v=(u>>i)&1;tx[o+6+2*i]=v;tx[o+7+2*i]=v;}
+    labU.push({s:o+6,l:16,t:`'${uartMsg[k]}' ${hex(u)}`});
+    for(let s=2;s<22;s++)cs[o+s]=0;
+    for(let i=0;i<8;i++){sck[o+4+2*i]=0;sck[o+5+2*i]=1;const v=(m>>(7-i))&1;mosi[o+4+2*i]=v;mosi[o+5+2*i]=v;}
+    const f=(m>>7)&1,l=m&1;mosi[o+2]=f;mosi[o+3]=f;mosi[o+20]=l;mosi[o+21]=l;
+    labS.push({s:o+4,l:16,t:`'${spiMsg[k]}' ${hex(m)}`});
+  }
+  const chs=[{n:'CS#',d:cs,c:'b'},{n:'SCK',d:sck,c:'c'},{n:'MOSI',d:mosi,c:'c',lab:labS},{n:'UART TX',d:tx,c:'a',lab:labU},{n:'ADC0',analog:true,c:'b'}];
+  function draw(t){
+    const{ctx,w,h}=fit(cv);ctx.clearRect(0,0,w,h);
+    const left=76,top=26,laneH=(h-top-4)/chs.length;
+    const off=reduce?150:((t/1000)*44)%period;
+    ctx.font=`500 10.5px ${FONT}`;ctx.textBaseline='alphabetic';
+    const i0=Math.floor(off/SW)-2,i1=Math.ceil((w-left+off)/SW)+2;
+    ctx.save();ctx.beginPath();ctx.rect(left,0,w-left,h);ctx.clip();
+    for(let i=i0-mod(i0,2);i<=i1;i+=2){
+      const x=Math.round(left+i*SW-off)+.5,major=mod(i,16)===0;
+      ctx.strokeStyle=major?C.line2:C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,major?8:top-6);ctx.lineTo(x,h);ctx.stroke();
+    }
+    chs.forEach((ch,ci)=>{
+      const y0=top+ci*laneH,yHi=y0+9,yLo=y0+laneH-20,col=C[ch.c];
+      ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.lineJoin='miter';ctx.beginPath();
+      if(ch.analog){
+        const mid=y0+laneH/2-2,amp=laneH*.34;
+        for(let x=left;x<=w;x+=2){const u=(x-left+off)/period,TAU=Math.PI*2;
+          const v=.62*Math.sin(TAU*u*3)+.24*Math.sin(TAU*u*11+1)+.1*Math.sin(TAU*u*29+2);
+          const y=mid-v*amp;x===left?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+      }else{
+        let pv=null,py=0;
+        for(let i=i0;i<=i1;i++){const v=ch.d[mod(i,N)],x=left+i*SW-off,y=v?yHi:yLo;
+          if(pv===null)ctx.moveTo(x,y);else{if(v!==pv){ctx.lineTo(x,py);ctx.lineTo(x,y);}}
+          ctx.lineTo(x+SW,y);pv=v;py=y;}
+      }
+      ctx.stroke();
+      if(ch.lab){ctx.fillStyle=C.muted;ctx.textAlign='center';
+        ch.lab.forEach(L=>{for(let m=-1;m<=1;m++){const x=left+L.s*SW-off+m*period+L.l*SW/2;if(x>left-80&&x<w+80)ctx.fillText(L.t,x,y0+laneH-6);}});}
+      ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,Math.round(y0+laneH)+.5);ctx.lineTo(w,Math.round(y0+laneH)+.5);ctx.stroke();
+    });
+    ctx.restore();
+    ctx.textAlign='left';
+    chs.forEach((ch,ci)=>{const y0=top+ci*laneH;ctx.fillStyle=C[ch.c];ctx.fillText(ch.n,14,y0+laneH/2+3);});
+    const cx=Math.round(left+(w-left)*.72)+.5;
+    ctx.strokeStyle=C.hot;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,top-6);ctx.lineTo(cx,h);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=C.hot;ctx.beginPath();ctx.moveTo(cx-5,6);ctx.lineTo(cx+5,6);ctx.lineTo(cx,14);ctx.fill();
+    ctx.fillStyle=C.dim;ctx.textAlign='left';ctx.fillText('T',cx+8,13);
+  }
+  drawLA=()=>draw(0);
+  if(reduce){draw(0);addEventListener('resize',()=>draw(0));}
+  else loopWhenVisible(cv,t=>draw(t));
+})();
+
+/* =========================================================
+   FLIGHT STATE MACHINE
+   ========================================================= */
+(function(){
+  const base=$('#trajBase');if(!base)return;
+  const done=$('#trajDone'),rocket=$('#rocket'),ring=$('#ring'),marks=$('#trajMarks'),row=$('#stateRow'),nm=$('#stName'),ds=$('#stDesc'),log=$('#fsmLog'),playBtn=$('#fsmPlay'),info=$('#stInfo');
+  const L=Math.floor(base.getTotalLength()),pts=[];
+  for(let i=0;i<=L;i++)pts.push(base.getPointAtLength(i));
+  const states=[
+    {id:'PREFLIGHT',x:30, d:'Power-on self-test, sensor health checks, telemetry link established. Waiting for the arming command.'},
+    {id:'ARMED',    x:62, d:'Baseline readings captured and launch-detect thresholds loaded. Ready to fly.'},
+    {id:'ASCENT',   x:150,d:'Launch detected from sensor data. Full-rate logging and continuous flight monitoring begin.'},
+    {id:'APOGEE',   x:250,d:'Peak altitude detected. The autonomous transition here triggers the next phase of the mission.'},
+    {id:'DESCENT',  x:400,d:'Descent monitoring while deployment logic executes. Telemetry keeps streaming to the ground station.'},
+    {id:'RECOVERY', x:575,d:'Touchdown detected. Systems settle into a low-rate beacon to help the team recover the payload.'}
+  ];
+  states.forEach((s,i)=>{
+    let best=0,bd=1e9;pts.forEach((p,j)=>{const d=Math.abs(p.x-s.x);if(d<bd){bd=d;best=j;}});s.idx=best;
+    const p=pts[best],c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',3);c.setAttribute('fill','var(--bg)');c.setAttribute('stroke','var(--muted)');c.setAttribute('stroke-width','1.2');marks.appendChild(c);
+    const b=document.createElement('button');b.className='st';b.textContent=`${String(i).padStart(2,'0')} ${s.id}`;b.addEventListener('click',()=>{playing=false;playBtn.textContent='Play';playBtn.classList.remove('on');go(i);});row.appendChild(b);
+    s.btn=b;
+  });
+  let cur=0,raf,curState=-1,playing=true,vis=false,logLines=[];
+  function place(i){const p=pts[Math.max(0,Math.min(L,Math.round(i)))];
+    rocket.setAttribute('cx',p.x);rocket.setAttribute('cy',p.y);ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);
+    done.style.strokeDasharray=`${i} ${L+50}`;}
+  function tween(target){
+    cancelAnimationFrame(raf);const from=cur,dur=reduce?0:Math.min(1500,400+Math.abs(target-from)*3.2),t0=performance.now();
+    (function f(n){const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);cur=from+(target-from)*e;place(cur);if(k<1)raf=requestAnimationFrame(f);})(t0);
+  }
+  function go(i){
+    if(i===curState)return;const prev=curState;curState=i;
+    states.forEach((s,j)=>s.btn.classList.toggle('on',j===i));
+    nm.textContent='STATE = '+states[i].id;ds.textContent=states[i].d;
+    info.classList.remove('swap');void info.offsetWidth;info.classList.add('swap');
+    logLines.push(prev<0?`<b>></b> boot → ${states[i].id}`:`<b>></b> ${states[prev].id} → ${states[i].id}`);
+    logLines=logLines.slice(-4);log.innerHTML=logLines.join('\n');
+    tween(states[i].idx);
+  }
+  go(0);place(states[0].idx);cur=states[0].idx;
+  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';playBtn.classList.toggle('on',playing);});
+  visibility($('#fsmSvg'),v=>vis=v);
+  if(!reduce)setInterval(()=>{if(playing&&vis)go((curState+1)%states.length);},2900);
+})();
+
+/* =========================================================
+   SCHEDULER LAB
+   ========================================================= */
+(function(){
+  const cv=$('#sched');if(!cv)return;
+  const tasks=[{n:'sensor_read',P:5,C:1,c:'a'},{n:'telemetry_tx',P:8,C:2,c:'c'},{n:'logger',P:12,C:4,c:'b'}];
+  const TICK=170,W=60;
+  let policy='prio',tk,rem,queue,cur,slice,isr,tl,rels,miss,sw,busy,last,acc,paused=false;
+  const el={t:$('#sTick'),l:$('#sLoad'),c:$('#sCtx'),m:$('#sMiss')};
+  function reset(){tk=0;rem=[0,0,0];queue=[];cur=-1;slice=0;isr=0;tl=[];rels=[];miss=0;sw=0;busy=0;last=-1;acc=0;stats();}
+  function step(){
+    const rel=[];
+    tasks.forEach((t,i)=>{if(tk%t.P===0){if(rem[i]>0)miss++;rem[i]=t.C;rel.push(i);if(policy==='rr'&&cur!==i&&!queue.includes(i))queue.push(i);}});
+    let run=-1;
+    if(isr>0){run=3;isr--;}
+    else if(policy==='prio'){run=rem.findIndex(r=>r>0);}
+    else{
+      if(cur!==-1&&(rem[cur]<=0||slice<=0)){if(rem[cur]>0)queue.push(cur);cur=-1;}
+      if(cur===-1){while(queue.length){const c=queue.shift();if(rem[c]>0){cur=c;slice=2;break;}}}
+      run=cur;
+    }
+    if(run>=0&&run<3){rem[run]--;if(policy==='rr')slice--;}
+    if(run!==-1){busy++;if(run!==last)sw++;}
+    last=run;tl.push(run);rels.push(rel);tk++;stats();
+  }
+  function stats(){el.t.textContent=tk;el.l.textContent=(tk?Math.round(busy/tk*100):0)+'%';el.c.textContent=sw;el.m.textContent=miss;}
+  function draw(){
+    const{ctx,w,h}=fit(cv);ctx.clearRect(0,0,w,h);
+    const left=104,top=24,laneH=(h-top-4)/4,cw=(w-left-10)/W,frac=paused?0:acc/TICK,pos=tk+frac;
+    const lanes=['ISR',...tasks.map(t=>t.n)],colors=[C.hot,C.a,C.c,C.b];
+    ctx.font=`500 10.5px ${FONT}`;
+    ctx.save();ctx.beginPath();ctx.rect(left,0,w-left,h);ctx.clip();
+    const s0=Math.max(0,Math.floor(pos-W)-1);
+    for(let i=s0;i<=Math.ceil(pos);i++){
+      const x=Math.round(left+(i-(pos-W))*cw)+.5,major=i%5===0;
+      ctx.strokeStyle=major?C.line2:C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,major?14:top);ctx.lineTo(x,h);ctx.stroke();
+      if(major){ctx.fillStyle=C.dim;ctx.textAlign='left';ctx.fillText(i,x+3,11);}
+    }
+    for(let i=s0;i<tk;i++){
+      const x=left+(i-(pos-W))*cw,run=tl[i];
+      if(run>=0){const lane=run===3?0:run+1,y0=top+lane*laneH;ctx.fillStyle=colors[lane];ctx.globalAlpha=.92;
+        ctx.beginPath();ctx.roundRect?ctx.roundRect(x+1,y0+9,cw-2,laneH-16,3):ctx.rect(x+1,y0+9,cw-2,laneH-16);ctx.fill();ctx.globalAlpha=1;}
+      rels[i].forEach(r=>{const y0=top+(r+1)*laneH;ctx.fillStyle=C.text;ctx.beginPath();ctx.moveTo(x-3.5,y0+2);ctx.lineTo(x+3.5,y0+2);ctx.lineTo(x,y0+8);ctx.fill();});
+    }
+    const nx=Math.round(left+W*cw)+.5;ctx.strokeStyle=C.a;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(nx,top-4);ctx.lineTo(nx,h);ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
+    ctx.textAlign='left';
+    lanes.forEach((n,i)=>{const y0=top+i*laneH;ctx.fillStyle=colors[i];ctx.fillText(n,14,y0+laneH/2+3);
+      ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(0,Math.round(y0+laneH)+.5);ctx.lineTo(w,Math.round(y0+laneH)+.5);ctx.stroke();});
+    ctx.fillStyle=C.dim;ctx.textAlign='right';ctx.fillText('▼ job release',w-10,h-8);
+  }
+  reset();
+  $$('#policy button').forEach(b=>b.addEventListener('click',()=>{$$('#policy button').forEach(x=>x.classList.toggle('on',x===b));policy=b.dataset.p;reset();if(reduce)draw();}));
+  $('#isrBtn').addEventListener('click',()=>{isr=1;});
+  $('#schedReset').addEventListener('click',()=>{reset();if(reduce)draw();});
+  const pb=$('#schedPause');pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Run':'Pause';pb.classList.toggle('on',paused);});
+  if(reduce){for(let i=0;i<40;i++)step();draw();addEventListener('resize',draw);}
+  else loopWhenVisible(cv,(t,dt)=>{if(!paused){acc+=dt;while(acc>=TICK){step();acc-=TICK;}}draw();});
+  const prev=drawLA;redrawStatics=()=>{prev();draw();};
+})();
+
+/* ---------- boot sequence ---------- */
+if(reduce){begin();}
+else{
+  const ov=document.createElement('div');ov.className='boot';ov.innerHTML='<pre></pre><div class="bar"><i></i></div>';document.body.appendChild(ov);
+  const pre=$('pre',ov);
+  const lines=['<b>[ 0.000 ]</b> reset_handler → main()','<b>[ 0.004 ]</b> clock tree ............ ok','<b>[ 0.011 ]</b> UART · SPI · I2C ........ ok','<b>[ 0.020 ]</b> mounting portfolio.bin','<b>[ 0.032 ]</b> ready_'];
+  let n=0;
+  const closeBoot=()=>{ov.classList.add('off');begin();setTimeout(()=>ov.remove(),1000);};
+  const iv=setInterval(()=>{if(n<lines.length){pre.innerHTML+=lines[n++]+'\n';}else{clearInterval(iv);setTimeout(closeBoot,260);}},170);
+  ov.addEventListener('click',()=>{clearInterval(iv);closeBoot();});
+  setTimeout(closeBoot,2600);
+}
+console.log('%cHello, fellow firmware person 👋','color:#7ef0c6;font:14px sans-serif');
+})();
+</script>
+</body>
+</html>
+```
